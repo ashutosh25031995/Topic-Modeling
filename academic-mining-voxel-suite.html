@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Academic Mining - AI Research Intelligence Voxel Suite</title>
+  <meta name="description" content="A comprehensive suite of AI tools for academic research. Automate literature reviews, calculate sample sizes, analyze social trends, and ensure citation integrity.">
+  <meta name="keywords" content="AI research tools, literature review generator, sample size calculator, academic writing assistant, plagiarism checker">
+  <meta name="author" content="Academic Mining">
+  <meta name="theme-color" content="#725eed">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.academicmining.com/">
+  <meta property="og:title" content="Academic Mining - AI Research Intelligence">
+  <meta property="og:description" content="Accelerate your research with AI. Tools for data extraction, statistics, and writing integrity.">
+  <meta property="og:image" content="https://www.academicmining.com/assets/og-image.jpg">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://www.academicmining.com/">
+  <meta property="twitter:title" content="Academic Mining - AI Research Intelligence">
+  <meta property="twitter:description" content="Accelerate your research with AI. Tools for data extraction, statistics, and writing integrity.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette */
+      --am-bg: #f8f7ff;
+      --am-primary: #725eed;
+      --am-primary-dark: #5642c0;
+      --am-primary-light: #9f8eff;
+      --am-accent-yellow: #ffe66a;
+      --am-accent-yellow-dark: #e6cd50;
+      --am-text: #1a1033;
+      --am-text-sub: #4f4665;
+      --am-surface: #ffffff;
+
+      /* Physics & Dimensions */
+      --voxel-depth: 13px;
+      --card-height: 395px;
+      --card-width: 295px;
+      --gap-size: 19px;
+
+      /* Typography */
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--am-bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(187, 167, 255, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 0% 100%, rgba(255, 230, 106, 0.05) 0%, transparent 40%),
+        linear-gradient(rgba(114, 94, 237, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(114, 94, 237, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+
+      font-family: var(--font-body);
+      color: var(--am-text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === Main Section === */
+    #am-voxel-suite {
+      position: relative;
+      padding: 20px 0 0;
+      perspective: 2000px;
+      overflow: hidden;
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* === 3D Grid Floor (Animated) === */
+    .am-grid-floor {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background-image:
+        linear-gradient(rgba(114, 94, 237, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(114, 94, 237, 0.1) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: rotateX(70deg);
+      z-index: 0;
+      animation: gridMove 40s linear infinite;
+      will-change: transform;
+      mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    @keyframes gridMove {
+      0% {
+        transform: rotateX(70deg) translateY(0);
+      }
+      100% {
+        transform: rotateX(70deg) translateY(48px);
+      }
+    }
+
+    /* === Floating Background Icons === */
+    .bg-icon {
+      position: absolute;
+      color: var(--am-primary);
+      opacity: 0.05;
+      z-index: 0;
+      animation: floatBg 15s ease-in-out infinite;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .bg-i1 {
+      top: 10%;
+      left: 2%;
+      width: 95px;
+      height: 95px;
+      animation-delay: 0s;
+    }
+
+    .bg-i2 {
+      top: 55%;
+      right: 5%;
+      width: 115px;
+      height: 115px;
+      animation-delay: -5s;
+    }
+
+    .bg-i3 {
+      top: 15%;
+      right: 15%;
+      width: 75px;
+      height: 75px;
+      animation-delay: -2s;
+    }
+
+    .bg-i4 {
+      bottom: 20%;
+      left: 10%;
+      width: 85px;
+      height: 85px;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatBg {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-30px) rotate(10deg);
+      }
+    }
+
+    .am-container {
+      position: relative;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 0 20px;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* === Top HUD / System Status === */
+    .am-hud-ticker {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--am-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .am-hud-item {
+      padding: 3px 9px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(114, 94, 237, 0.25);
+      margin: 0 5px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      font-weight: 500;
+    }
+
+    .am-hud-dot {
+      width: 5px;
+      height: 5px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #10b981;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* === Header === */
+    header.am-header {
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .am-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, #2b175e 0%, #725eed 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(3px 3px 0px rgba(114, 94, 237, 0.15));
+      will-change: transform;
+    }
+
+    /* === Yellow Brush Effect === */
+    .am-title::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      width: 85%;
+      height: 13px;
+      background: linear-gradient(90deg, #ffe66a, #fff4a3 60%, #ffe66a);
+      border-radius: 8px;
+      z-index: -1;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.1, 1);
+      opacity: 0.8;
+      mix-blend-mode: multiply;
+      will-change: transform;
+    }
+
+    .am-header.paint-in .am-title::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .am-subtitle {
+      font-size: 15px;
+      color: var(--am-text-sub);
+      max-width: 740px;
+      margin: 0 auto 18px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* === Filter Chips === */
+    .am-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .am-chip {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 9px 16px;
+      background: var(--am-surface);
+      border: 1px solid var(--am-primary-light);
+      color: var(--am-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 0px var(--am-primary-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .am-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0px var(--am-primary-light);
+    }
+
+    .am-chip.is-active {
+      background: var(--am-primary);
+      color: #fff;
+      border-color: var(--am-primary-dark);
+      box-shadow: 0 3px 0px var(--am-primary-dark);
+    }
+
+    /* === Carousel Layout === */
+    .am-carousel-wrap {
+      position: relative;
+      padding: 4px 0;
+      margin-top: 0;
+    }
+
+    .am-track {
+      display: flex;
+      gap: var(--gap-size);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 24px 20px 30px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      align-items: center;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .am-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* === THE VOXEL CARD === */
+    .voxel-card {
+      flex: 0 0 auto;
+      width: var(--card-width);
+      height: var(--card-height);
+      position: relative;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      perspective: 1000px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      opacity: 0;
+      transform: translateY(45px);
+      z-index: 1;
+      transition: z-index 0s 0.2s;
+      contain: layout paint;
+
+      /* PERF: render offscreen cards lazily */
+      content-visibility: auto;
+      contain-intrinsic-size: var(--card-height) var(--card-width);
+    }
+
+    .voxel-card:hover {
+      z-index: 20;
+      transition: z-index 0s;
+    }
+
+    .voxel-card.constructed {
+      animation: constructVoxel 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes constructVoxel {
+      0% {
+        opacity: 0;
+        transform: translateY(55px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .voxel-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transform: rotateY(0deg) rotateX(0deg);
+      will-change: transform;
+    }
+
+    .voxel-card:hover .voxel-inner,
+    .voxel-card:focus-within .voxel-inner {
+      transform: translateY(-11px) rotateX(3deg);
+    }
+
+    /* Faces */
+    .face {
+      position: absolute;
+      background: var(--am-surface);
+      border: 1px solid #e2dbfa;
+      backface-visibility: hidden;
+      contain: strict;
+    }
+
+    .face-front {
+      width: 100%;
+      height: 100%;
+      transform: translateZ(var(--voxel-depth));
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      contain: paint;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(114, 94, 237, 0.06) 100%),
+        linear-gradient(rgba(114, 94, 237, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(114, 94, 237, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 19px 19px, 19px 19px;
+    }
+
+    .face-front::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(114, 94, 237, 0) 10%,
+        rgba(114, 94, 237, 0.05) 30%,
+        rgba(159, 142, 255, 0.15) 45%,
+        rgba(114, 94, 237, 0.05) 60%,
+        rgba(114, 94, 237, 0) 90%,
+        transparent 100%
+      );
+      border-radius: 50%;
+      animation: rotateSwirl 12s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(28px);
+      will-change: transform;
+    }
+
+    @keyframes rotateSwirl {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .face-right {
+      width: var(--voxel-depth);
+      height: 100%;
+      right: 0;
+      transform: rotateY(90deg) translateZ(calc(var(--voxel-depth) / 2));
+      background: var(--am-primary-dark);
+      border: none;
+    }
+
+    .face-bottom {
+      width: 100%;
+      height: var(--voxel-depth);
+      bottom: 0;
+      transform: rotateX(-90deg) translateZ(calc(var(--voxel-depth) / 2));
+      background: var(--am-primary);
+      border: none;
+    }
+
+    .face-left {
+      width: var(--voxel-depth);
+      height: 100%;
+      left: 0;
+      transform: rotateY(-90deg) translateZ(calc(var(--voxel-depth) / 2));
+      background: var(--am-primary-dark);
+      border: none;
+    }
+
+    .face-top {
+      width: 100%;
+      height: var(--voxel-depth);
+      top: 0;
+      transform: rotateX(90deg) translateZ(calc(var(--voxel-depth) / 2));
+      background: #fff;
+      border: none;
+    }
+
+    /* Shadow */
+    .voxel-shadow {
+      position: absolute;
+      width: 80%;
+      height: 19px;
+      bottom: -24px;
+      left: 10%;
+      background: rgba(114, 94, 237, 0.25);
+      filter: blur(13px);
+      border-radius: 50%;
+      transform: rotateX(90deg) translateZ(-10px);
+      transition: all 0.3s ease;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .voxel-card.constructed .voxel-shadow {
+      opacity: 0.6;
+    }
+
+    .voxel-card:hover .voxel-shadow {
+      opacity: 0.4;
+      transform: rotateX(90deg) translateZ(-48px) scale(0.85);
+    }
+
+    /* === Card Content === */
+    .voxel-content-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .voxel-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--am-accent-yellow);
+      color: var(--am-text);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 9px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      box-shadow: 0 3px 7px rgba(255, 230, 106, 0.4);
+      z-index: 10;
+      text-transform: uppercase;
+      animation: pulseBadge 3s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .voxel-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(114, 94, 237, 0.2);
+      border-radius: 11px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .voxel-card:hover .voxel-icon {
+      background: #fff;
+      border-color: var(--am-primary);
+      box-shadow: 0 9px 22px rgba(114, 94, 237, 0.25);
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .voxel-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--am-primary);
+      transition: color 0.3s;
+    }
+
+    .voxel-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: var(--am-text);
+    }
+
+    .voxel-desc {
+      font-size: 14.5px;
+      color: var(--am-text-sub);
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-bottom: 4px;
+      text-align: justify;
+      display: block;
+      letter-spacing: -0.01em;
+    }
+
+    .voxel-desc strong {
+      color: var(--am-primary);
+      font-weight: 600;
+    }
+
+    /* === 3D POP-OUT PILL BUTTON === */
+    .voxel-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #725eed 0%, #5642c0 100%);
+      border: none;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease-out;
+      border-radius: 50px;
+      box-shadow:
+        0 6px 0 0 #3b2d85,
+        0 12px 20px rgba(114, 94, 237, 0.35);
+      transform: translateY(0);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .voxel-card:hover .voxel-btn {
+      background: linear-gradient(135deg, #8571ff 0%, #6653d8 100%);
+      transform: translateY(3px);
+      box-shadow:
+        0 3px 0 0 #3b2d85,
+        0 6px 15px rgba(114, 94, 237, 0.5);
+    }
+
+    .voxel-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-25deg);
+      animation: shineStreak 3s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shineStreak {
+      0% {
+        left: -100%;
+      }
+      20% {
+        left: 200%;
+      }
+      100% {
+        left: 200%;
+      }
+    }
+
+    .voxel-btn:active {
+      transform: translateY(6px);
+      box-shadow:
+        0 0 0 0 #3b2d85,
+        0 4px 10px rgba(114, 94, 237, 0.3);
+    }
+
+    /* === Desktop Controls (Translucent) === */
+    .am-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(114, 94, 237, 0.3);
+      color: var(--am-primary);
+      box-shadow: none;
+      cursor: pointer;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: all 0.2s ease;
+      border-radius: 9px;
+      opacity: 1;
+    }
+
+    .am-nav-btn:hover {
+      background: var(--am-primary);
+      color: #fff;
+      opacity: 1;
+      box-shadow: 0 4px 11px rgba(114, 94, 237, 0.3);
+    }
+
+    .am-nav-btn:active {
+      transform: translateY(-46px);
+      box-shadow: none;
+    }
+
+    .am-prev {
+      left: 0px;
+    }
+
+    .am-next {
+      right: 0px;
+    }
+
+    /* === Mobile Controls === */
+    .am-mobile-controls {
+      display: none;
+      justify-content: center;
+      gap: 15px;
+      padding-bottom: 10px;
+    }
+
+    .am-mob-btn {
+      width: 48px;
+      height: 38px;
+      background: var(--am-primary);
+      color: #fff;
+      border: 1px solid var(--am-primary-dark);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 3px 0 var(--am-primary-dark);
+    }
+
+    .am-mob-btn:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    /* === Bottom Marquee === */
+    .am-marquee-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 14px 0;
+      margin-top: -25px;
+      margin-bottom: 18px;
+      background: rgba(114, 94, 237, 0.03);
+      border-top: 1px solid rgba(114, 94, 237, 0.1);
+      border-bottom: 1px solid rgba(114, 94, 237, 0.1);
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+      z-index: 0;
+    }
+
+    .am-marquee-track {
+      display: flex;
+      gap: 38px;
+      width: max-content;
+      animation: marqueeSlide 30s linear infinite;
+      will-change: transform;
+    }
+
+    .am-marquee-item {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--am-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .am-marquee-item::after {
+      content: "•";
+      color: var(--am-accent-yellow-dark);
+      font-size: 19px;
+    }
+
+    @keyframes marqueeSlide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* === PERF: pause background/loop animations until section is in view === */
+    .am-grid-floor,
+    .am-marquee-track,
+    .face-front::before,
+    .voxel-badge,
+    .voxel-btn::after {
+      animation-play-state: paused;
+    }
+
+    #am-voxel-suite.is-active .am-grid-floor,
+    #am-voxel-suite.is-active .am-marquee-track,
+    #am-voxel-suite.is-active .face-front::before,
+    #am-voxel-suite.is-active .voxel-badge,
+    #am-voxel-suite.is-active .voxel-btn::after {
+      animation-play-state: running;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 1024px) {
+      .am-nav-btn {
+        display: none;
+      }
+
+      .am-mobile-controls {
+        display: flex;
+      }
+
+      .am-track {
+        gap: 15px;
+        padding: 19px 15px 28px;
+      }
+
+      .am-hud-ticker {
+        display: none;
+      }
+
+      #am-voxel-suite {
+        min-height: auto;
+        padding-bottom: 19px;
+      }
+
+      .am-marquee-wrap {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
+
+    /* ============================================
+       === MOBILE FIX: Full-fit cards (NO CLIP) ===
+       ============================================ */
+    @media (max-width: 600px) {
+      :root {
+        --am-mob-gutter: 16px;
+      }
+
+      /* Remove container padding on mobile - track handles gutters */
+      .am-container {
+        padding: 0;
+      }
+
+      /* Add padding back to header elements that need it */
+      .am-header {
+        padding: 0 16px;
+      }
+
+      .am-chips {
+        padding: 0 12px;
+      }
+
+      .am-mobile-controls {
+        padding: 0 16px 10px;
+      }
+
+      .am-title {
+        font-size: 30px;
+      }
+
+      .am-subtitle {
+        font-size: 14px;
+      }
+
+      /* Track: clean horizontal scroll with proper padding */
+      .am-track {
+        padding: 19px var(--am-mob-gutter) 38px;
+        gap: var(--am-mob-gutter);
+        scroll-padding-left: var(--am-mob-gutter);
+        scroll-padding-right: var(--am-mob-gutter);
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+      }
+
+      .am-track::after {
+        content: '';
+        min-width: var(--am-mob-gutter);
+        flex-shrink: 0;
+      }
+
+      /* Cards: full viewport width minus gutters, converted to FLAT design */
+      .voxel-card {
+        width: calc(100vw - (var(--am-mob-gutter) * 2));
+        max-width: none;
+        height: 410px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        margin: 0;
+        flex-shrink: 0;
+      }
+
+      /* DISABLE 3D effect on mobile to prevent right-side clipping */
+      .voxel-inner {
+        transform-style: flat;
+        transform: none !important;
+      }
+
+      /* Hide 3D side faces - they cause the clipping */
+      .face-right,
+      .face-left,
+      .face-top,
+      .face-bottom {
+        display: none !important;
+      }
+
+      /* Front face becomes flat with shadow for depth illusion */
+      .face-front {
+        transform: none;
+        border-radius: 16px;
+        box-shadow:
+          0 4px 6px rgba(114, 94, 237, 0.08),
+          0 10px 24px rgba(114, 94, 237, 0.12),
+          0 0 0 1px rgba(114, 94, 237, 0.08);
+      }
+
+      /* Disable the rotating swirl effect on mobile for performance */
+      .face-front::before {
+        display: none;
+      }
+
+      /* Replace 3D shadow with flat shadow */
+      .voxel-shadow {
+        display: none !important;
+      }
+
+      /* Add a subtle bottom border to simulate depth */
+      .voxel-card::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 8%;
+        right: 8%;
+        height: 8px;
+        background: linear-gradient(to bottom, rgba(114, 94, 237, 0.15), transparent);
+        border-radius: 0 0 16px 16px;
+        filter: blur(4px);
+        pointer-events: none;
+      }
+
+      /* Adjust badge position for flat card */
+      .voxel-badge {
+        top: 16px;
+        right: 16px;
+      }
+
+      /* Ensure card content padding is appropriate */
+      .face-front {
+        padding: 20px 18px;
+      }
+
+      .voxel-title {
+        font-size: 20px;
+      }
+
+      .voxel-desc {
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .voxel-btn {
+        padding: 12px;
+        font-size: 12px;
+        box-shadow:
+          0 4px 0 0 #3b2d85,
+          0 8px 16px rgba(114, 94, 237, 0.3);
+      }
+    }
+
+    /* === HOSTINGER MOBILE PREVIEW FALLBACK === */
+    @media (max-width: 900px) {
+      .voxel-card {
+        opacity: 1 !important;
+        transform: none !important;
+        content-visibility: visible !important;
+      }
+    }
+
+    /* Respect reduced motion (perf + accessibility) */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<section id="am-voxel-suite" itemscope itemtype="https://schema.org/ItemList">
+  <svg class="bg-icon bg-i1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 13.5h8v8H3z" />
+  </svg>
+  <svg class="bg-icon bg-i2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" />
+  </svg>
+  <svg class="bg-icon bg-i3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+  </svg>
+  <svg class="bg-icon bg-i4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+  </svg>
+
+  <div class="am-grid-floor" aria-hidden="true"></div>
+
+  <div class="am-container">
+
+    <header class="am-header">
+      <div class="am-hud-ticker" aria-hidden="true">
+        <div class="am-hud-item">
+          <div class="am-hud-dot"></div> SYSTEM ONLINE
+        </div>
+        <div class="am-hud-item">1M+ PAPERS INDEXED</div>
+        <div class="am-hud-item">SUITE V2.0</div>
+      </div>
+      <h2 class="am-title">Research Intelligence Suite</h2>
+      <p class="am-subtitle">Explore cutting-edge AI utilities that simplify your entire academic workflow — from automated reviews and social trend analysis to data cloning, lab math, and citation integrity.</p>
+
+      <nav class="am-chips" role="tablist" aria-label="Tool filters">
+        <button class="am-chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="am-chip" data-filter="review" role="tab" aria-selected="false"><span>📚</span> Review</button>
+        <button class="am-chip" data-filter="data" role="tab" aria-selected="false"><span>💾</span> Data</button>
+        <button class="am-chip" data-filter="lab" role="tab" aria-selected="false"><span>🧪</span> Lab</button>
+        <button class="am-chip" data-filter="trends" role="tab" aria-selected="false"><span>📈</span> Trends</button>
+        <button class="am-chip" data-filter="integrity" role="tab" aria-selected="false"><span>🛡️</span> Integrity</button>
+        <button class="am-chip" data-filter="calc" role="tab" aria-selected="false"><span>🧮</span> Calc</button>
+        <button class="am-chip" data-filter="coach" role="tab" aria-selected="false"><span>🧠</span> Coach</button>
+        <button class="am-chip" data-filter="prompts" role="tab" aria-selected="false"><span>✨</span> Prompts</button>
+      </nav>
+    </header>
+
+    <div class="am-carousel-wrap" aria-label="Research tools carousel">
+      <button class="am-nav-btn am-prev" aria-label="Previous">‹</button>
+
+      <div class="am-track" id="track">
+        <!-- 0 – Popular AI Research Tools Comparison (NEW FIRST CARD) -->
+        <a href="https://www.academicmining.com/ai-research-tools-comparison-ratings-reviews"
+           class="voxel-card"
+           data-tags="review pro"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="1">
+          <meta itemprop="applicationCategory" content="AI research tools comparison">
+          <meta itemprop="url" content="https://www.academicmining.com/ai-research-tools-comparison-ratings-reviews">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-badge">UPDATED</div>
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">
+                  Popular AI Research Tools (Comparison Guide)
+                </h3>
+                <p class="voxel-desc" itemprop="description">
+                  Compare features, pricing, and real-world use cases across the most popular AI tools for researchers. Updated ratings &amp; reviews to help you choose what actually fits your workflow.
+                </p>
+                <div class="voxel-btn">View Ratings &amp; Reviews</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 1 -->
+        <a href="https://www.academicmining.com/ai-literature-review-and-gap-finder"
+           class="voxel-card"
+           data-tags="review"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="2">
+          <meta itemprop="applicationCategory" content="Academic research tool">
+          <meta itemprop="url" content="https://www.academicmining.com/ai-literature-review-and-gap-finder">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-badge">HOT</div>
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20 19.59V8l-6-6H6c-1.1 0-2 .9-2 2v16h10l6-6zm-6-10h-3V4l5 5h-2zM9 19v-2h6v2H9zm0-4v-2h6v2H9z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">AI Literature Review &amp; Gap Finder</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Synthesize systematic reviews with <strong>GPT-5</strong>, <strong>Claude</strong>, <strong>Connected Papers</strong>, <strong>ResearchRabbit</strong>, <strong>Consensus</strong>, and a <strong>SciSpace Agent</strong>. Compare findings, map consensus, and surface impactful gaps.
+                </p>
+                <div class="voxel-btn">Explore Insights</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2 -->
+        <a href="https://www.academicmining.com/sample-size-calculator-and-questionnaire-design"
+           class="voxel-card"
+           data-tags="lab calc"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="3">
+          <meta itemprop="applicationCategory" content="Sample size calculator">
+          <meta itemprop="url" content="https://www.academicmining.com/sample-size-calculator-and-questionnaire-design">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Sample Size &amp; Questionnaire Design</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Run power/sample-size calculations with <strong>StatsModels</strong> &amp; <strong>SciPy</strong>, plus our upcoming AI-assisted explainer for effect sizes, power, and assumptions. Build better instruments with questionnaire tools.
+                </p>
+                <div class="voxel-btn">Design &amp; Calculate</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3 -->
+        <a href="https://www.academicmining.com/get-secondary-data-scrapeweb"
+           class="voxel-card"
+           data-tags="data"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="4">
+          <meta itemprop="applicationCategory" content="Data collection tool">
+          <meta itemprop="url" content="https://www.academicmining.com/get-secondary-data-scrapeweb">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-badge">NEW</div>
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Get Secondary Data — ScrapeWeb</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Pull secondary data from <strong>Scopus</strong> and <strong>PubMed</strong> APIs, plus curated web sources using <strong>LangChain</strong>, <strong>BeautifulSoup</strong>, <strong>Puppeteer</strong>, and <strong>Selenium</strong>. Clean and export tables.
+                </p>
+                <div class="voxel-btn">Collect Data</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4 -->
+        <a href="https://www.academicmining.com/wet-lab-ingredients-calculator"
+           class="voxel-card"
+           data-tags="lab calc"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="5">
+          <meta itemprop="applicationCategory" content="Lab calculator">
+          <meta itemprop="url" content="https://www.academicmining.com/wet-lab-ingredients-calculator">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 22h12a2 2 0 0 0 2-2l-3-8h2v-2h-2v-2h2V6h-2V2H9v4H7v2h2v2H7v2h2l-3 8a2 2 0 0 0 2 2zm3-14h6v2h-6V8z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Wet Lab Ingredients Calculator</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Instant molarity, buffers, and reagent strength via <strong>ChemPy</strong>, <strong>NumPy</strong>, and <strong>WolframAlpha</strong> logic—plus our in-development AI lab assistant for step-by-step prep.
+                </p>
+                <div class="voxel-btn">Compute Buffers</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5 -->
+        <a href="https://www.academicmining.com/thematic-social-trend-analysis"
+           class="voxel-card"
+           data-tags="review data trends"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="6">
+          <meta itemprop="applicationCategory" content="Social trend analysis">
+          <meta itemprop="url" content="https://www.academicmining.com/thematic-social-trend-analysis">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Thematic Social Trend Analysis</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Strengthen your paper with <strong>BERT/BERTopic</strong> topic modeling, <strong>LLM</strong> trend modeling, and sentiment analysis across <strong>Twitter/X</strong>, <strong>Reddit</strong>, <strong>Instagram</strong>, and <strong>Meta</strong>.
+                </p>
+                <div class="voxel-btn">Analyze Trends</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 6 -->
+        <a href="https://www.academicmining.com/statistics-solver"
+           class="voxel-card"
+           data-tags="lab calc"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="7">
+          <meta itemprop="applicationCategory" content="Statistics assistant">
+          <meta itemprop="url" content="https://www.academicmining.com/statistics-solver">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18 4H6v2l6.5 6L6 18v2h12v-3h-7l5-5-5-5h7z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Statistics Solver</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Tell us your design; we recommend the right tests. From regression and classification to simulations, correlation, and ML workflows—powered by our proprietary toolset.
+                </p>
+                <div class="voxel-btn">Solve My Stats</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 7 -->
+        <a href="https://www.academicmining.com/plagiarism-checker-and-escape-corner"
+           class="voxel-card"
+           data-tags="integrity"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="8">
+          <meta itemprop="applicationCategory" content="Plagiarism assistant">
+          <meta itemprop="url" content="https://www.academicmining.com/plagiarism-checker-and-escape-corner">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Plagiarism Escape Corner</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Ethically rework flagged or AI-written text using <strong>StealthWriter</strong>, <strong>QuillBot</strong>, <strong>HIX.AI</strong>, and <strong>GPTZero-aware</strong> techniques. Humanize tone while preserving meaning.
+                </p>
+                <div class="voxel-btn">Rework Text</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 8 -->
+        <a href="https://www.academicmining.com/citation-integrity-and-academic-publishing-services"
+           class="voxel-card"
+           data-tags="integrity"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="9">
+          <meta itemprop="applicationCategory" content="Citation checking">
+          <meta itemprop="url" content="https://www.academicmining.com/citation-integrity-and-academic-publishing-services">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5Zm-8 9v6l8 4 8-4v-6l-8 4-8-4Z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Citation &amp; Publishing Integrity</h3>
+                <p class="voxel-desc" itemprop="description">
+                  Verify references with <strong>CrossRef</strong> and <strong>Semantic Scholar</strong>; catch retractions, outdated citations, broken DOIs, and metadata mismatches.
+                </p>
+                <div class="voxel-btn">Check &amp; Submit</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 9 -->
+        <a href="https://www.academicmining.com/prompt-engineering-and-repository"
+           class="voxel-card"
+           data-tags="prompts pro"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="10">
+          <meta itemprop="applicationCategory" content="Prompt library">
+          <meta itemprop="url" content="https://www.academicmining.com/prompt-engineering-and-repository">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-badge">PRO</div>
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Prompt Repository (Pro)</h3>
+                <p class="voxel-desc" itemprop="description">
+                  A living library of high-impact prompts: few/zero-shot, chain-of-thought, RAG workflows, evaluation prompts, and fine-tuning recipes—built for reproducible research.
+                </p>
+                <div class="voxel-btn">Browse Prompts</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 10 -->
+        <a href="https://www.academicmining.com/expert-academic-mentorship-for-thesis-success"
+           class="voxel-card"
+           data-tags="pro coach"
+           target="_blank"
+           rel="noopener noreferrer"
+           itemprop="itemListElement"
+           itemscope
+           itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="position" content="11">
+          <meta itemprop="applicationCategory" content="Academic mentorship">
+          <meta itemprop="url" content="https://www.academicmining.com/expert-academic-mentorship-for-thesis-success">
+          <div class="voxel-shadow"></div>
+          <div class="voxel-inner">
+            <div class="face face-right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-left"></div>
+            <div class="face face-top"></div>
+            <div class="face face-front">
+              <div class="voxel-content-wrapper">
+                <div class="voxel-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                  </svg>
+                </div>
+                <h3 class="voxel-title" itemprop="name">Mentorship &amp; Productivity</h3>
+                <p class="voxel-desc" itemprop="description">
+                  1-to-1 mentoring from domain experts with <strong>ChatGPT-5</strong> + <strong>Zotero</strong> workflows. Get help on methods, structure, journal selection, and timelines.
+                </p>
+                <div class="voxel-btn">Get Mentored</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <button class="am-nav-btn am-next" aria-label="Next">›</button>
+    </div>
+
+    <div class="am-mobile-controls">
+      <button class="am-mob-btn am-prev-mob" aria-label="Previous">‹</button>
+      <button class="am-mob-btn am-next-mob" aria-label="Next">›</button>
+    </div>
+
+    <div class="am-marquee-wrap" aria-hidden="true">
+      <div class="am-marquee-track">
+        <span class="am-marquee-item">Review</span>
+        <span class="am-marquee-item">Trends</span>
+        <span class="am-marquee-item">Integrity</span>
+        <span class="am-marquee-item">Data</span>
+        <span class="am-marquee-item">Calculators</span>
+        <span class="am-marquee-item">Lab</span>
+        <span class="am-marquee-item">Coaching</span>
+        <span class="am-marquee-item">Citations</span>
+        <span class="am-marquee-item">Prompts</span>
+        <span class="am-marquee-item">Review</span>
+        <span class="am-marquee-item">Trends</span>
+        <span class="am-marquee-item">Integrity</span>
+        <span class="am-marquee-item">Data</span>
+        <span class="am-marquee-item">Calculators</span>
+        <span class="am-marquee-item">Lab</span>
+        <span class="am-marquee-item">Coaching</span>
+        <span class="am-marquee-item">Citations</span>
+        <span class="am-marquee-item">Prompts</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.getElementById('track');
+      const prevBtn = document.querySelector('.am-prev');
+      const nextBtn = document.querySelector('.am-next');
+      const mobPrev = document.querySelector('.am-prev-mob');
+      const mobNext = document.querySelector('.am-next-mob');
+      const chips = document.querySelectorAll('.am-chip');
+      const cards = Array.from(document.querySelectorAll('.voxel-card'));
+      const header = document.querySelector('.am-header');
+
+      function getVisibleCards() {
+        return cards.filter(c => c.style.display !== 'none');
+      }
+
+      const section = document.getElementById('am-voxel-suite');
+
+      /* === PERF: animation gate (runs only when section is near view) === */
+      if (section) {
+        const motionGate = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              section.classList.add('is-active');
+            } else {
+              section.classList.remove('is-active');
+            }
+          });
+        }, { threshold: 0.01 });
+
+        motionGate.observe(section);
+      }
+
+      /* === 1. Entrance Animation & Paintbrush === */
+      if (section) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              header.classList.add('paint-in');
+              section.classList.add('is-active');
+              cards.forEach((card, index) => {
+                setTimeout(() => {
+                  card.classList.add('constructed');
+                }, index * 80);
+              });
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(section);
+      }
+
+      /* === 2. Nav Button Visibility === */
+      function updateNavVisibility() {
+        if (!track) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const scrollLeft = track.scrollLeft;
+        const tolerance = 5;
+
+        if (prevBtn) {
+          const atStart = scrollLeft <= tolerance;
+          prevBtn.style.opacity = atStart ? '0.3' : '1';
+          prevBtn.style.pointerEvents = atStart ? 'none' : 'auto';
+        }
+
+        if (nextBtn) {
+          const atEnd = scrollLeft >= maxScroll - tolerance;
+          nextBtn.style.opacity = atEnd ? '0.3' : '1';
+          nextBtn.style.pointerEvents = atEnd ? 'none' : 'auto';
+        }
+      }
+
+      /* === 3. Carousel Arrow Navigation === */
+      function scrollTrack(direction) {
+        const visibleCards = getVisibleCards();
+        const firstVisible = visibleCards.find(card => card.offsetParent !== null);
+        if (!firstVisible || !track) return;
+
+        const style = window.getComputedStyle(track);
+        const gapValue = style.columnGap || style.gap || '0';
+        const gap = parseFloat(gapValue) || 0;
+        const cardWidth = firstVisible.offsetWidth + gap;
+
+        track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+      }
+
+      [prevBtn, mobPrev].forEach(btn => {
+        if (!btn) return;
+        btn.addEventListener('click', () => scrollTrack(-1));
+      });
+
+      [nextBtn, mobNext].forEach(btn => {
+        if (!btn) return;
+        btn.addEventListener('click', () => scrollTrack(1));
+      });
+
+      let isScrolling = false;
+      if (track) {
+        track.addEventListener('scroll', () => {
+          if (!isScrolling) {
+            window.requestAnimationFrame(() => {
+              updateNavVisibility();
+              isScrolling = false;
+            });
+            isScrolling = true;
+          }
+        }, { passive: true });
+      }
+
+      setTimeout(updateNavVisibility, 400);
+
+      /* === 4. Hostinger mobile fallback: force-construct cards if IO fails === */
+      setTimeout(() => {
+        const anyConstructed = cards.some(c => c.classList.contains('constructed'));
+        if (!anyConstructed) {
+          cards.forEach(card => {
+            if (card.style.display !== 'none') {
+              card.classList.add('constructed');
+              card.style.opacity = '1';
+              card.style.transform = 'none';
+            }
+          });
+          updateNavVisibility();
+        }
+      }, 800);
+
+      /* === 5. Filter Logic === */
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('is-active');
+            c.setAttribute('aria-selected', 'false');
+          });
+          chip.classList.add('is-active');
+          chip.setAttribute('aria-selected', 'true');
+
+          const filter = chip.dataset.filter;
+
+          cards.forEach(card => {
+            const tags = card.dataset.tags || '';
+            if (filter === 'all' || tags.includes(filter)) {
+              card.style.display = 'block';
+              card.classList.remove('constructed');
+              void card.offsetWidth;
+              card.classList.add('constructed');
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          if (track) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+          }
+          setTimeout(updateNavVisibility, 300);
+        });
+      });
+
+      /* === 6. 3D Tilt on Hover (Desktop Only) === */
+      if (window.matchMedia('(hover: hover)').matches) {
+        cards.forEach(card => {
+          const inner = card.querySelector('.voxel-inner');
+          if (!inner) return;
+
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+
+            inner.style.transform =
+              `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            inner.style.transform = 'rotateY(0deg) rotateX(0deg)';
+          });
+        });
+      }
+    });
+  </script>
+</section>
+</body>
+</html>
