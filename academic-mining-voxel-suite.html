@@ -877,7 +877,7 @@
         font-size: 14px;
       }
 
-      /* Track: clean horizontal scroll with proper padding */
+      /* Track: horizontal scroll with COMPLETELY HIDDEN scrollbar */
       .am-track {
         padding: 19px var(--am-mob-gutter) 38px;
         gap: var(--am-mob-gutter);
@@ -885,6 +885,17 @@
         scroll-padding-right: var(--am-mob-gutter);
         overscroll-behavior-x: contain;
         touch-action: pan-x pan-y;
+        /* Force hide scrollbar on all browsers */
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+
+      /* Hide scrollbar for Chrome, Safari, Edge, Opera */
+      .am-track::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        background: transparent !important;
       }
 
       .am-track::after {
